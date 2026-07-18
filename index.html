@@ -48,13 +48,6 @@
 </head>
 
 <body>
-
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <!-- Theme Toggle -->
   <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
     <i class="fas fa-moon"></i>
   </button>
@@ -65,38 +58,18 @@
         <div class="container is-max-desktop">
           <div class="columns is-centered">
             <div class="column has-text-centered">
-              <!-- TODO: Replace with your paper title -->
-              <h1 class="title is-1 publication-title">
-                A Computational Model for Predicting Perceived Tension in Electronic Dance Music Build-ups <br>
-              </h1>
+              <h1 class="title is-2 publication-title">A Computational Model for Predicting Perceived Tension in Electronic Dance Music Buildups</h1>
               <div class="is-size-5 publication-authors">
-                <!-- TODO: Replace with your paper authors and their personal links -->
-                <span class="author-block">
-                  <a href="https://www.linkedin.com/in/stefanosbiliousis/" target="_blank">Stefanos Biliousis</a></span>
-                <span class="author-block">
-                </span>
+                <span class="author-block">Stefanos Biliousis</span>
+                <span class="author-block">Sofia Dahl</span>
               </div>
-
               <div class="is-size-5 publication-authors">
-                <!-- TODO: Replace with your institution and conference/journal info -->
                 <span class="author-block">
-                  Aalborg University, Copenhagen, Denmark<br>
-                  Medialogy MSc<br>
-                  Sound and Music Perception and Cognition<br>
-                  Semester Project
+                  Department of Architecture, Design and Media Technology<br>
+                  Aalborg University<br>
+                  Copenhagen, Denmark
+                  <br><a href="https://github.com/stefbil/tensionmodel" target="_blank" rel="noopener noreferrer">https://github.com/stefbil/tensionmodel</a>
                 </span>
-
-              </div>
-
-              <div class="column has-text-centered">
-                <div class="publication-links">
-                  </a>
-                  </span>
-                  </a>
-                  </span>
-                  </span>
-                  </span>
-                </div>
               </div>
             </div>
           </div>
@@ -104,32 +77,19 @@
       </div>
     </section>
 
-    <!-- Abstract -->
     <section class="section hero is-light">
       <div class="container is-max-desktop">
         <div class="columns is-centered has-text-centered">
           <div class="column is-four-fifths">
-            <h2 class="title is-3">Description</h2>
+            <h2 class="title is-3">Abstract</h2>
             <div class="content has-text-justified">
-              <p>
-                This study presents a computational model for analyzing musical tension in Electronic Dance Music (EDM)
-                build-up sections through the lens of Gestalt principles. The proposed system extracts three key audio
-                features: pitch proximity violation, timbral similarity violation, and temporal proximity increase to
-                quantify the systematic violation of perceptual grouping principles that create tension in EDM
-                build-ups. Using the YIN algorithm for pitch detection, spectral centroid analysis for timbral
-                brightness, and inter-onset interval analysis for rhythmic density, the model computes a composite
-                Tension Index that represents the perceptual buildup of energy over time. The implementation
-                successfully demonstrates the feasibility of operationalizing Gestalt principles in computational music
-                analysis, providing a foundation for understanding how violations of perceptual expectations create
-                musical tension in dance music contexts.
+              <p>This study presents a computational model of perceived musical tension in Electronic Dance Music (EDM) build-up sections, grounded in the Gestalt principles of pitch proximity, timbral similarity, and temporal proximity. The model derives a composite Tension Index from audio features representing pitch, timbre, and temporal density. We evaluated the model in a continuous-rating study in which 14 listeners rated twelve extended excerpts spanning breakdown, build-up, and drop. Continuous listener ratings were compared with the model using Pearson correlation. Accounting for a 2.0 s response lag, the model correlated positively with listener ratings (mean r=.57, 95% bootstrap CI [.51,.62], p&lt;.001). Inter-rater reliability, assessed per track, was high (ICC(2,k) .85 to .95). After removing the shared linear trend, the model retained significant predictive power, although a linear-ramp baseline performed better on average, indicating that substantial track-specific tension remains unexplained. These findings show that Gestalt-based audio features capture a meaningful component of perceived tension in EDM break routines and establish a quantified benchmark for future genre-aware tension models.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- End paper abstract -->
 
-    <!-- Introduction -->
     <section class="hero is-small">
       <div class="hero-body">
         <div class="container is-max-desktop">
@@ -137,778 +97,254 @@
             <div class="column is-four-fifths">
               <h2 class="title is-3">Introduction</h2>
               <div class="content has-text-justified">
-                <p>
-                  The perceived need for release, referred to as musical tension, is a fundamental dynamic, which is
-                  especially crucial and explicit in Electronic Dance Music (EDM) [13]. The genre's primary goal is to
-                  elicit
-                  a powerful emotional and physiological response on the dance floor, which it achieves through the
-                  masterful manipulation of tension and release [2], [9].<br>
-                  The quintessential structure of modern EDM centers on the large-scale "build-up" and "drop" cycle. The
-                  build-up is a dedicated section, usually 8 to 16 bars, that systematically introduces musical elements
-                  to heighten anticipation and intensity. The subsequent drop provides the cathartic release as the main
-                  beat and bassline return with full force. The drop's perceived impact is not intrinsic. It is
-                  profoundly magnified by the preceding build-up [1].<br>
-                  Historically, this structure evolved from the continuous grooves of early house and techno to the more
-                  pronounced breakdowns of 1990s trance, which proved highly effective in creating peak emotional
-                  experiences for large audiences.
-                  <br>
-                  Understanding why build-ups work requires a perceptual framework. Music perception is not passive but
-                  an active organizational process known as Auditory Scene Analysis (ASA), which is governed by Gestalt
-                  principles [4], [5], [6]. Gestalt theory posits that the brain automatically organizes sensory input
-                  into coherent "gestalts," or wholes. The core principle, Prägnanz, is the brain's innate preference
-                  for the simplest, most stable, and most orderly interpretation of sensory data. This relies on
-                  subsidiary principles, including:
-                <ul>
-                  <li>Proximity: Grouping elements that are close in time or pitch.</li>
-                  <li>Similarity: Grouping elements that share features like timbre or loudness.</li>
-                  <li>Continuation: Perceiving elements that form a smooth line as a single entity.</li>
-                </ul>
-                This report argues that an EDM build-up creates tension by systematically and deliberately violating
-                these principles. Production techniques actively work against the brain's tendency toward Prägnanz,
-                forcing the perceptual system into a state of increasing instability and complexity. This resistance to
-                simple grouping creates "perceptual strain." The subjective, emotional experience of rising tension is
-                the direct correlate of the increasing cognitive effort required to parse a soundscape that actively
-                defies the brain's fundamental organizational heuristics.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-    </section>
-    <!-- End Introduction -->
-
-    <!-- Hypothesis -->
-    <section class="hero is-small">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered has-text-centered">
-            <div class="column is-four-fifths">
-              <h2 class="title is-3">Hypothesis</h2>
-              <div class="content has-text-justified">
-                <p>
-                  <i>The perceived increase in musical tension during
-                    an Electronic Dance Music build-up
-                    is directly correlated with the degree to
-                    which core musical elements systematically violate
-                    the Gestalt principles of pitch proximity, timbral similarity,
-                    and temporal proximity. A computational model that
-                    quantifies these violations through audio feature extraction
-                    will produce a tension profile that reflects this perceptual arc.
-                  </i>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-    </section>
-    <!-- End Hypothesis -->
-
-    <!-- Theoretical Foundations and Related Work -->
-    <section class="hero is-small">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered has-text-centered">
-            <div class="column is-four-fifths">
-              <h2 class="title is-3">Theoretical Foundations and Related Work</h2>
-              <div class="content has-text-justified">
-                <p>
-                  Musical tension is fundamentally rooted in expectation [11]. An EDM build-up purposefully establishes
-                  and
-                  then delays an expected climactic event, known as the drop, thereby increasing arousal. This
-                  psychological manipulation has a clear neurochemical basis. The anticipation of the drop triggers an
-                  initial dopamine release in the brain's reward centers [10]. The drop itself serves as the powerful
-                  resolution that fulfills this chemically primed expectation, resulting in a euphoric dopamine flood.
-                  This effect is further amplified by contrastive valence: the negative, tense state of the build-up
-                  makes the subsequent positive release of the drop feel more potent [11].
-
-                  Producers employ a standard toolkit to achieve this effect [13]:
-                <ul>
-                  <li>Filtering: High-pass filter sweeps progressively remove low frequencies.</li>
-                  <li>Rhythm: Accelerating snare rolls increase event density.</li>
-                  <li>Pitch: Synthesized "risers" with continuously ascending pitch.</li>
-                  <li>Techniques that include increasing reverb decay, momentary silences, or strategic volume drops
-                    immediately before the drop to maximize its impact by contrast.</li>
-                </ul>
-
-                The computational modeling of musical tension is an active field in Music Information Retrieval (MIR)
-                [7]. Research confirms that subjective tension can be accurately predicted by a weighted sum of musical
-                features [12]. State-of-the-art models like TenseMusic [8] demonstrate this by tracking
-                features like loudness, pitch, and tempo, as well as their rate of change (slope). The novelty of this
-                project is not in its architecture (which adopts the established weighted-sum paradigm) but in its
-                theoretical motivation. Rather than using an eclectic set of acoustic correlates, this project's
-                features are chosen specifically to represent violations of a single, coherent psychological theory.
-                This creates a conceptual paradox. Gestalt psychology is holistic ("the whole is different from the sum
-                of its parts"), whereas a feature-based computational model is inherently reductionist ("the whole is
-                the sum of its parts"). This report acknowledges this paradox, presenting the model as a pragmatic
-                engineering solution that uses a reductionist method to quantify the drivers of what is ultimately a
-                holistic perceptual phenomenon.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-    </section>
-    <!-- End Theoretical Foundations and Related Work -->
-
-    <!-- Methods -->
-    <section class="hero is-small">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered has-text-centered">
-            <div class="column is-four-fifths">
-              <h2 class="title is-3">Track selection and Pre-Processing</h2>
-              <div class="content has-text-justified">
-                <p>
-                  The development and analysis of the model were conducted on a curated corpus of audio material. The
-                  corpus consists of 12 commercially produced EDM tracks selected from genres known for their prominent
-                  and highly structured build-up sections, namely progressive house, bass house, techno, trance, and big
-                  room house. The
-                  selection criteria required each track to feature a clear and well-defined 8 or 16-bar build-up
-                  leading into the main drop.
-                  <br>
-                  For each selected track, the build-up section was manually identified and edited into a separate audio
-                  file. This
-                  isolation ensures that the analysis focuses exclusively on the musical phenomena relevant to
-                  tension-building, avoiding
-                  confounding data from other sections of the arrangement.
-                  <br>
-                  Prior to feature extraction, all audio files underwent a standardized pre-processing pipeline
-                  to ensure consistency and comparability. Each audio file is loaded using the
-                  librosa library, converted to a monophonic signal, and resampled to a user-configurable sampling rate
-                  (e.g., 22050 Hz, 44100 Hz, or 48000 Hz). The audio was processed in short, overlapping frames. Key
-                  analysis parameters, such as the STFT frame length (e.g., 2048 samples) and hop length (e.g., 256
-                  samples), are user-configurable in the analysis tool.
-                  <br>
-                  The analysis was performed on
-                  short, overlapping frames to create a time-series for each feature.
-                  <br>
-                  <br>
-                  <b>Pitch Proximity Violation (The "Riser"):</b><br>
-                  This feature operationalizes the violation of pitch proximity, as exemplified by the continuously
-                  ascending pitch of a synth riser.<br>
-                  To track this rising pitch, the YIN fundamental frequency \(F_0\) estimation algorithm was applied
-                  [14]. This implementation specifically targets the most stable tonal element by first
-                  applying a harmonic-percussive source separation (HPSS) and running the YIN algorithm only on the
-                  resulting harmonic component of the signal. The algorithm estimates \(F_0\) for each analysis frame.
-                  Unvoiced frames (those with low periodicity) are set to 'Not a Number' (NaN) to be excluded from later
-                  calculations.<br>
-                  The raw \(F_0\) time-series is first smoothed using a NaN-aware moving average filter with reflect
-                  padding to reduce spurious fluctuations. The smoothed curve is then normalized.
-                  <br>
-                  <br>
-                  <b>Timbral Similarity Violation (The "Filter Sweep"):</b><br>
-                  This feature quantifies the violation of timbral similarity caused by the timbral brightening effect
-                  of a high-pass filter sweep.<br>
-                  The Spectral Centroid was calculated for each audio frame using
-                  <code>librosa.feature.spectral_centroid</code>. The spectral centroid is defined as the "center of
-                  mass" of a signal's frequency spectrum [15], [16]. It is calculated as the weighted mean of the
-                  frequencies
-                  present in the spectrum, where the magnitude of each frequency serves as its weight.<br>
-                  The formula is (Peeters et al.) [16]:
-
-                  $$C = \frac{\sum_{n=0}^{N-1} f(n)x(n)}{\sum_{n=0}^{N-1} x(n)}$$ where \(x(n)\) is the
-                  magnitude of frequency bin \(n\), and \(f(n)\) is the center frequency of that bin.<br>
-                  The spectral centroid has a strong and robust perceptual correlation with the "brightness" of a sound
-                  [3], [15]. As a high-pass filter's cutoff frequency rises, it removes low-frequency energy from the
-                  signal.
-                  This causes the spectrum's center of mass to shift upwards, resulting in a corresponding increase in
-                  the spectral centroid value.<br>
-                  Similar to the pitch feature, the resulting time-series of spectral centroid values is smoothed using
-                  a NaN-aware moving average filter before being normalized.
-                  <br>
-                  <b>Temporal Proximity Violation (The "Snare Roll"):</b><br>
-                  This feature models the increase in temporal proximity (or decrease in the
-                  time between events) that characterizes rhythmic acceleration, such as a snare roll [13].<br>
-                  The feature is calculated as the inverse of the Inter-Onset Interval (IOI) through a multi-step
-                  process.
-                  An onset detection function (<code>librosa.onset.onset_strength</code> followed by
-                  <code>librosa.onset.onset_detect</code>) is applied to the audio signal to identify the precise time
-                  points of
-                  percussive events.
-                  The time difference between each consecutive pair of detected
-                  onsets is calculated, yielding a series of Inter-Onset Intervals (IOIs).<br>
-                  The feature is computed as the inverse of the IOI: \(IOI^{-1}\).
-                  To generate a continuous time-series, this
-                  \(IOI^{-1}\) value is assigned to all analysis frames that fall within a symmetric time window (e.g.,
-                  2.0 seconds, user-configurable) centered on the start of that \(IOI\). This creates a
-                  step-function-like
-                  series where the rhythmic density value is updated at each new onset.<br>
-                  This step-function series is then smoothed with a NaN-aware moving average filter to blend the
-                  discrete
-                  changes, and finally normalized.
-
-                  <br>
-                <p>
-                  The final output of the model is the Composite Tension Index, a single time-series, \(Tension(t)\),
-                  that
-                  represents the predicted overall tension at each moment in time. This index is generated by combining
-                  the three feature streams. Before combination, each feature stream (pitch, centroid, IOI) is
-                  independently normalized using a robust percentile-based method, scaling the 5th percentile to 0 and
-                  the 95th percentile to 1. This prevents outlier values from dominating the feature's contribution. The
-                  final index is computed as a NaN-aware weighted average, not a simple sum. The user provides weights
-                  (\(w_1, w_2, w_3\)), which are first normalized to sum to 1. Then, for each time frame \(t\), the
-                  model
-                  calculates the tension as (Farbood) [12]:
-                  $$Tension(t) = \frac{\sum_{i=1}^{3} w_i \cdot F_{i, norm}(t)}{\sum_{i=1}^{3} w_i \cdot M_i(t)}$$
-
-                  where \(F_{i, norm}(t)\) is the normalized value of feature \(i\) at time \(t\), \(w_i\) is its
-                  normalized
-                  weight, and \(M_i(t)\) is a mask that is 1 if the feature is valid (not NaN) at time \(t\) and 0
-                  otherwise.
-                  For the purposes of this project, the weights
-                  were set to unity (\(w_1 = w_2 = w_3 = 1\)).
-                  This simplification assumes an equal contribution from the
-                  violation of each of the three Gestalt principles to
-                  the overall perception of tension. The implications and
-                  limitations of this assumption are explored in the Discussion
-                  section of this report.
-                  The final \(Tension(t)\) curve is then typically scaled
-                  or normalized for clear visualization.</p>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-    </section>
-    <!-- End Methods -->
-
-    <!-- Analysis and Results -->
-    <section class="hero is-small">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered has-text-centered">
-            <div class="column is-four-fifths">
-              <h2 class="title is-3">Analysis and Results</h2>
-              <div class="content has-text-justified">
-                <p>
-                  To illustrate the model's inner workings, a detailed analysis of a single, representative build-up
-                  section from the corpus is considered ("buildup06.mp3"). For this case study build-up, the time-series
-                  for each of
-                  the three normalized features are visualized, demonstrating how they capture distinct aspects of the
-                  tension-building process.
-
-                <div id="waveform6" style="width:100%; height:128px;">
-                  <button id="playPauseBtn6" class="button is-link" type="button">Play</button>
-                </div>
-                <br>
-                <br>
-
-                <h4 style="color:#01010183; font-weight:10; font-size: small;">
-                  <i>Build-up section from "Alesso Vs OneRepublic - If I Lose Myself (Alesso Remix)"</i>
-                </h4>
-
-
-
-                </p>
-
-                <strong>Pitch Proximity Violation (Smoothed \(F_0\)):</strong>
-                The pitch trajectory demonstrates the highest variability of all features.
-                The normalized pitch curve oscillates rapidly throughout the entire time span,
-                with frequent alternations between low and high values.
-                Such fluctuations suggest an unstable melodic structure or the presence of
-                layered risers and harmonically modulated elements.
-                Despite this variability, a general upward tendency emerges in the final
-                seconds, where the pitch curve peaks at its maximum value at around 15 seconds.
-                This final rise represents the culmination of pitch movement, the auditory
-                manifestation of an ascending riser. Rather than a smooth linear ascent,
-                the feature depicts a fragmented, tension-rich pattern marked by
-                intermittent climbs and collapses. This behavior is consistent with
-                production techniques that use pitch modulation, detuning, or gliding
-                effects to maintain continuous anticipation and instability.
-
-                <img src="static/images/pitch_norm.png" class="shadowed" alt="Pitch Norm" />
-                <h4 style="color:#01010183; font-weight:10; font-size: small;">
-                  <i>Figure 1. Normalized Fundamental Frequency (\(F_0\)) trajectory over time, illustrating pitch
-                    proximity violation.</i>
-                </h4>
-
-
-
-                <strong>Timbral Similarity Violation (Spectral Centroid):</strong>
-                The spectral centroid trajectory exhibits a moderate level of fluctuation throughout
-                the first half of the build-up, with alternating rises and drops that suggest subtle
-                variations in brightness rather than a steady increase. Between 8 and 10 seconds,
-                sharp, narrow peaks occur, brief bursts of high-frequency energy likely caused by
-                transient or percussive elements accentuating the upper spectrum.
-                Following these bursts, the centroid briefly stabilizes before undergoing a pronounced
-                upward climb between 13 and 15 seconds, where it reaches its normalized maximum.
-                This late-stage acceleration mirrors the auditory experience of a high-pass filter
-                sweep, where progressively more low frequencies are removed as the build-up nears
-                its climax, producing a perceptual sense of "opening" and intensifying brightness.
-                The data confirm that timbral tension in this track is introduced gradually,
-                punctuated by dynamic surges that contribute to moments of heightened instability before the final rise.
-                <img src="static/images/centroid_norm.png" class="shadowed" alt="Centroid Norm" />
-                <h4 style="color:#01010183; font-weight:10; font-size: small;">
-                  <i>Figure 2. Normalized Spectral Centroid trajectory over time, illustrating timbral similarity
-                    violation.</i>
-                </h4>
-
-                <strong>Temporal Proximity Increase (\(IOI^{-1}\)):</strong>
-                The inverse IOI curve presents a distinct rhythmic progression compared
-                to the other features. Initially, the curve starts high, around 0.8–1.0,
-                reflecting a dense rhythmic texture or rapid onsets at the start of
-                the build-up. A steady decline follows, reaching near-zero values around 5–6 seconds,
-                indicating rhythmic sparsity or a break in percussion. The feature then remains
-                relatively stable at mid-range values (~0.4) through most of the middle section,
-                before surging sharply again around 14 seconds to reach its maximum value.
-                This trajectory indicates that rhythmic density fluctuates in
-                structured phases: an early burst of percussive energy, a relaxed middle phase,
-                and a rapid acceleration toward the end. The final sharp increase corresponds to
-                the characteristic snare roll acceleration that typifies EDM build-ups.
-                The results align with the theoretical premise that temporal proximity violation increases
-                most strongly at the build-up’s final moments, contributing
-                to the sense of urgency immediately preceding the drop.
-
-                <img src="static/images/in_ioi_norm.png" class="shadowed" alt="IOI Inverse Norm" />
-                <h4 style="color:#01010183; font-weight:10; font-size: small;">
-                  <i>Figure 3. Normalized Inverse Inter-Onset Interval (IOI) trajectory over time, illustrating rhythmic
-                    proximity violation.</i>
-                </h4>
-
-                <h3 class="title is-4">Visualizing the Build-up Curve</h3>
-                <p>
-                  The figure 4. illustrates the output of the model's final stage, a continuous Composite Tension Index
-                  calculated as the weighted sum of the normalized pitch, timbral, and rhythmic features over time.
-                  The resulting curve captures the dynamic evolution of perceptual tension throughout the sixteen-second
-                  build-up,
-                  with values normalized between 0 (minimum tension) and 1 (maximum tension).
-                </p>
-                <img src="static/images/tension.png" class="shadowed" alt="Tension Index" />
-                <h4 style="color:#01010183; font-weight:10; font-size: small;">
-                  <i>Figure 4. Composite Tension Index over time.</i>
-                </h4>
-
-                <p>
-                  The curve begins around a moderate tension level (~0.4) and remains relatively stable through the
-                  first few seconds,
-                  reflecting the perceptual stability of the early build-up phase where the rhythmic grid and timbral
-                  content remain
-                  consistent. Between 2 and 3 seconds, a slight drop in tension (~0.2) is observed, corresponding to a
-                  brief sonic
-                  thinning or reduced rhythmic density, a common production technique used to reset the perceptual
-                  baseline.
-
-                  From 3 to 9 seconds, the curve oscillates between 0.3–0.5, suggesting alternating minor violations of
-                  Gestalt stability
-                  through subtle timbral modulations or early filter movements. Around the 9–10 second mark, a
-                  pronounced spike (~0.8)
-                  emerges, indicating a moment of increased perceptual strain caused by the convergence of multiple
-                  factors,often the
-                  onset of a snare roll acceleration or intensified high-pass sweep.
-
-                  After this peak, tension briefly subsides (0.3–0.4) before rising again, consistent with dynamic
-                  micro-variations in the
-                  build-up structure. From 12 seconds onward, a sustained and sharp increase dominates the curve,
-                  culminating near 1.0 at
-                  15–16 seconds. This final ascent represents the apex of perceptual instability and anticipatory
-                  arousal where pitch,
-                  timbre, and rhythm all intensify simultaneously before the imminent drop. The shape thus follows the
-                  expected non-linear
-                  “accelerating” curve theorized in the model: a relatively steady beginning, mid-level fluctuations,
-                  and an exponential
-                  climb toward maximum tension.
-                </p>
-
-                <h3 class="title is-4">Comparative Analysis Across the EDM Corpus</h3>
-                <p>
-                  The model’s generalizability was evaluated across a corpus of twelve EDM build-up sections drawn from
-                  various subgenres,
-                  including progressive house, trance, and big room house. Each section was processed through the
-                  feature-based system
-                  previously described, producing a normalized Tension Index curve for each track. To enable direct
-                  comparison,
-                  all build-up durations were rescaled to a common temporal axis representing 0–100% of progression
-                  time, ensuring
-                  structural alignment despite differing bar lengths (8 or 16 bars).
-                </p>
-                <img src="static/images/all_buildups_tensions.png" class="shadowed" alt="All Buildups Tension" />
-                <h4 style="color:#01010183; font-weight:10; font-size: small;">
-                  <i>Figure 5. Composite Tension Index curves for all twelve EDM build-up sections, normalized over a
-                    common temporal axis.</i>
-                </h4>
-                <img src="static/images/all_buildups_average_tensions.png" class="shadowed"
-                  alt="Average Buildups Tension" />
-                <h4 style="color:#01010183; font-weight:10; font-size: small;">
-                  <i>Figure 6. Average Composite Tension Index curve across all twelve EDM build-up sections.</i>
-                </h4>
-                <p>
-                  While the specific shape and steepness of the tension curves are expected to vary between
-                  tracks, a consistent overarching pattern of monotonically increasing tension should be evident
-                  across the entire catalogue. This would provide evidence for the model's validity as a
-                  general descriptor of the build-up process within the selected EDM genres. Any observable
-                  differences can be meaningfully interpreted in the context of sub-genre conventions. For
-                  example, a classic trance build-up might exhibit a longer, more linear, and gradual tension
-                  slope, whereas a big room house build-up might be characterized by a shorter, more
-                  explosive, and exponentially shaped curve. Such analysis demonstrates the model's potential
-                  not only for confirming a general effect but also for quantifying stylistic differences in musical
-                  structure.
-                </p>
-                <p>
-                  <b>Below are the build-up sections used in the analysis:</b>
-                </p>
-                <div class="columns is-multiline is-centered">
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn1" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform1" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 1 – Cascada, Steve Aoki/Everytime We Touch</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn2" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform2" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 2 – ZERB & The Chainsmokers/Addicted (feat. Ink) [Argy & Omnya Remix]</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn3" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform3" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 3 – Argy & MEDUZA/Melodia (feat. PollyAnna)</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn4" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform4" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 4 – Crankdat/B.T.W (The Whistle)</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn5" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform5" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 5 – Crankdat/Back To You</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn6b" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform6b" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 6 – OneRepublic & Alesso/If I Lose Myself (Alesso vs OneRepublic)</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn7" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform7" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 7 – DubVision/No More</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn8" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform8" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 8 – Dimitri Vegas & Like Mike/Find Tomorrow (Ocarina)</i>
-                    </h4>
-                  </div>
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn9" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform9" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 9 – 22Bullets/Remote Control</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn10" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform10" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 10 – Armin van Buuren & Gryffin/What Took You so Long</i>
-                    </h4>
-                  </div>
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn11" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform11" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 11 – Gareth Emery & STANDERWICK/
-                        Saving Light (feat. HALIENE)</i>
-                    </h4>
-                  </div>
-
-                  <div class="column is-one-quarter" style="margin-bottom: 1.5rem;">
-                    <button id="playPauseBtn12" class="button is-link is-small" type="button">Play</button>
-                    <div id="waveform12" style="width:100%; height:96px;"></div>
-                    <h4 style="color:#010101; font-weight:10; font-size: small;">
-                      <i>Build-up 12 – Canonblade/Debug</i>
-                    </h4>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-    </section>
-    <!-- End Analysis and Results -->
-
-    <!-- Discussion -->
-    <section class="hero is-small">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered has-text-centered">
-            <div class="column is-four-fifths">
-              <h2 class="title is-3">Discussion</h2>
-              <div class="content has-text-justified">
-                <p>
-                  The results generated by the model, particularly the consistent, accelerating arc of the Composite
-                  Tension Index, strongly support the project's central hypothesis. The rising index serves as an
-                  objective correlate to the subjective experience of mounting excitement, confirming that
-                  "perceptual strain" can be modeled as a summation of acoustic violations.
-                  <br><br>
-                  <b>Interpretation of the Tension Arc</b><br>
-                  The exponential shape observed in the majority of the analyzed tracks (Figure 5) aligns with Huron's
-                  ITPRA theory of expectation [11]. The model captures how producers avoid linear progression in favor
-                  of a non-linear "looming" effect. As the build-up approaches the drop, the simultaneous
-                  intensification
-                  of pitch (risers), timbre (filter sweeps), and rhythm (snare rolls) creates a "hyper-stimulus" that
-                  maximizes the dopamine response associated with anticipation [10]. The sharp decline at the drop
-                  (implied by the termination of the curves) represents the resolution of this conflict, fulfilling the
-                  structural function identified by Solberg in her analysis of EDM mechanics [13].
-                  <br><br>
-                  <b>Evaluation of Feature Effectiveness</b><br>
-                  The decomposition of tension into specific Gestalt violations proved effective. The YIN-based pitch
-                  tracker successfully identified the "riser" as a primary driver of tension, validating the premise
-                  that
-                  continuous pitch ascent acts as a violation of pitch proximity. Similarly, the use of inverse IOI
-                  captured the rhythmic density increase characteristic of snare rolls. However, the spectral centroid
-                  showed the highest variance between tracks, suggesting that while timbral brightening is a universal
-                  goal, the specific methods (white noise sweeps vs. synth cutoff modulation) vary significantly in
-                  spectral footprint [15].
-                </p>
-                <p>
-                <h5 class="title is-5">Limitations and Future Work</h5>
-                While the model successfully outlines the macro-structure of tension, two significant limitations exist:
-                <ul>
-                  <li>
-                    <b>Linear Weighting Assumption:</b> The current implementation weighs all three features equally
-                    (\(w_1=w_2=w_3=1\)). Research by Farbood [12] and the TenseMusic model [8] suggests that
-                    listeners prioritize certain features (e.g., dynamics or pitch) over others depending on context. A
-                    future iteration should employ regression analysis on annotated listener data to derive optimal,
-                    perceptually weighted coefficients.
-                  </li>
-                  <li>
-                    <b>Rhythmic Simplification:</b> The \(IOI^{-1}\) feature captures acceleration (the "snare roll")
-                    but fails to account for syncopation or groove complexity. A track could increase tension by
-                    becoming rhythmically erratic rather than simply faster.
-                  </li>
-                  <li>
-                    <b>Interaction Effects:</b> The model treats features as independent vectors. In reality, masking
-                    effects occur; for example, a loud white noise sweep (high centroid) might perceptually mask the
-                    pitch trajectory of a riser.
-                  </li>
-                </ul>
-                Despite these limitations, the system demonstrates that Gestalt-based feature extraction provides a
-                viable, interpretable framework for quantifying the "drop" phenomenon in electronic dance music.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-    </section>
-    <!-- End Discussion -->
-
-    <!-- Literature  -->
-    <section class="hero is-small">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered has-text-centered">
-            <div class="column is-four-fifths">
-              <h2 class="title is-3">Literature</h2>
-              <div class="columns has-text-justified" style="font-size: 0.9rem;">
-
-                <div class="column is-half content">
-                  <div class="csl-bib-body" style="line-height: 1.35; ">
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[1]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">A. S. Turrell et al., “Building the
-                        Anticipation: How Variation in Tension Mediates Emotions in Music,” <i>Music Perception</i>,
-                        vol. 42, no. 3, pp. 256–268, Dec. 2024.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[2]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">Will, “Creating Tension & Excitement
-                        in Electronic Dance Music,” <i>EDM Tips</i>. [Online]. Available: <a
-                          href="https://edmtips.com/tension-excitement/">https://edmtips.com/tension-excitement/</a>
-                      </div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[3]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">E. Schubert and J. Wolfe, “Does
-                        Timbral Brightness Scale with Frequency and Spectral Centroid?,” <i>Proceedings of ICMPC</i>,
-                        vol. 92, 2006.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[4]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">M. Reybrouck, “Gestalt concepts and
-                        music: Limitations and possibilities,” in <i>Music, Gestalt, and Computing</i>, Springer, 1997,
-                        pp. 57–69.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[5]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">S. Sanyal et al., “Gestalt
-                        Phenomenon in Music? A Neurocognitive Physics Study with EEG,” <i>arXiv:1703.06491</i>, 2017.
-                      </div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[6]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">J. P. Trujillo and J. Holler,
-                        “Interactionally Embedded Gestalt Principles of Multimodal Human Communication,” <i>Perspect
-                          Psychol Sci</i>, vol. 18, no. 5, 2023.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[7]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">K. Ruksha, “Music Information
-                        Retrieval: Feature Engineering,” <i>Medium</i>. [Online]. Available: <a
-                          href="https://medium.com/@kate.ruksha">medium.com/@kate.ruksha</a></div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[8]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">D. Park et al., “TenseMusic: An
-                        automatic prediction model for musical tension,” <i>PLOS One</i>, 2024.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[9]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">S. Matla, “The Advanced Guide to
-                        Tension and Energy in Electronic Music,” <i>EDMProd</i>. [Online]. Available: <a
-                          href="https://www.edmprod.com/tension/">edmprod.com/tension/</a></div>
-                    </div>
-
-                  </div>
-                </div>
-
-                <div class="column is-half content">
-                  <div class="csl-bib-body" style="line-height: 1.35; ">
-
-
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[10]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">V. N. Salimpoor, M. Benovoy, K.
-                        Larcher, A. Dagher, and R. J. Zatorre, “Anatomically distinct dopamine release during
-                        anticipation and experience of peak emotion to music,” <i>Nature Neuroscience</i>, vol. 14, no.
-                        2, pp. 257–262, 2011.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[11]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">D. Huron, <i>Sweet Anticipation:
-                          Music and the Psychology of Expectation</i>. Cambridge, MA: MIT Press, 2006.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[12]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">M. M. Farbood, “A Parametric,
-                        Temporal Model of Musical Tension,” <i>Music Perception</i>, vol. 29, no. 4, pp. 387–428, 2012.
-                      </div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[13]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">R. T. Solberg, “Waiting for the bass
-                        to drop: Correlations between intense emotional experiences and production techniques in
-                        build-up and drop sections of electronic dance music,” <i>Dancecult: Journal of Electronic Dance
-                          Music Culture</i>, vol. 6, no. 1, pp. 61–82, 2014.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[14]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">A. de Cheveigné and H. Kawahara,
-                        “YIN, a fundamental frequency estimator for speech and music,” <i>The Journal of the Acoustical
-                          Society of America</i>, vol. 111, no. 4, pp. 1917–1930, 2002.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[15]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">J. M. Grey and J. W. Gordon,
-                        “Perceptual effects of spectral modifications on musical timbres,” <i>The Journal of the
-                          Acoustical Society of America</i>, vol. 63, no. 5, pp. 1493–1500, 1978.</div>
-                    </div>
-
-                    <div class="csl-entry" style="clear: left; ">
-                      <div class="csl-left-margin"
-                        style="float: left; padding-right: 0.5em;text-align: right; width: 2em;">[16]</div>
-                      <div class="csl-right-inline" style="margin: 0 .4em 0 2.5em;">G. Peeters, B. L. Giordano, P.
-                        Susini, N. Misdariis, and S. McAdams, “The Timbre Toolbox: Extracting audio descriptors from
-                        musical signals,” <i>The Journal of the Acoustical Society of America</i>, vol. 130, no. 5, pp.
-                        2902–2916, 2011.</div>
-                    </div>
-
-                  </div>
-                </div>
-
+                <p>The perceived need for release, referred to as musical tension, is a fundamental dynamic, which is especially crucial and explicit in Electronic Dance Music (EDM) [13]. The genre's producers actively manipulate tension and release with the purpose to elicit a powerful emotional and physiological response on the dance floor [2], [9], as well as reported in laboratory settings [10], [12].</p>
+                <p>The quintessential structure of modern EDM centers on the large-scale "build-up" and "drop" cycle. The build-up is a dedicated section, usually 8 to 16 bars, that systematically introduces musical elements to heighten anticipation of the subsequent drop, which provides the cathartic release as the main beat and bassline return with full force. The perceived impact of the drop is magnified by the preceding build-up [1]. Motion capture studies have reported more vertical movement and higher level of inter-personal synchronization after the drop [10].</p>
+                <p>While studies on musical tension typically have been based on melodic or harmonic consonance, dissonance or roughness [11], [12], EDM typically uses continuous pitch glides or filter effects [16] calling for other theoretical foundations. Music cognition relies on active organizational processes such as Auditory Scene Analysis [7], where events are grouped according to Gestalt principles [4], [5], [6], [15] such as Proximity, Similarity, and Good continuation. We here argue that an EDM build-up creates tension by utilizing production techniques to systematically and deliberately challenge these grouping principles, forcing a state of increasing instability and "perceptual strain." In this paper, we present and evaluate a model of perceived tension, based on the Gestalt grouping principles proximity and similarity commonly violated in EDM build-ups.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- End Literature -->
 
-
-    <!-- Code -->
     <section class="hero is-small">
       <div class="hero-body">
         <div class="container is-max-desktop">
           <div class="columns is-centered has-text-centered">
             <div class="column is-four-fifths">
-              <h2 class="title is-3">Code</h2>
+              <h2 class="title is-3">Related Work</h2>
               <div class="content has-text-justified">
-                <p>
-                  A streamlit application for analyzing musical tension and release is available at the following link:
-                  <br>
-                  <a href="https://stefbil-tensionmodel.streamlit.app/"
-                    target="_blank">https://stefbil-tensionmodel.streamlit.app/</a>
-                </p>
-                <p>
-                  The code that was developed exclusively for this project can be found in the following GitHub
-                  repository:
-                  <br>
-                  <a href="https://github.com/stefbil/stefbilmed7SMCP"
-                    target="_blank">https://github.com/stefbil/stefbilmed7SMCP</a>
-                </p>
-
+                <p>The idea of tension and release in music, and whether expectations are fulfilled or violated, have been the basis for several well-known theories on music and emotion [11], [14], [17]. Drawing on Meyer's earlier application of Gestalt principles to music [17], Narmour's Implication-Realization (I-R) model [14] proposed that listeners form melodic expectations based on registral direction and interval size. Small intervals imply continuation of the current pitch direction, invoking the Gestalt principle of good continuation, whereas large intervals imply a reversal of direction and a return to proximity. When these implications are denied rather than realized, perceptual tension arises. While grounded in Gestalt, the model, as other models departing from discrete pitch sequences in tonal, notated music (c.f. [7], [8], [9]), is less suitable for the continuous changes in timbre, pitch, and tempo used in EDM [16]. Solberg describes how producers employ a standard toolkit to create the characteristic tension-building effects during build-ups [13]:</p>
+                <ul>
+                  <li>Filtering: High-pass filter sweeps progressively remove low frequencies, creating a sense of spectral thinning and anticipation.</li>
+                  <li>Rhythm: Accelerating snare rolls increase event density, pushing the listener toward the expected climax.</li>
+                  <li>Pitch: Synthesized rising effects with continuously ascending pitch (&quot;uplift&quot; or &quot;riser&quot;) increase arousal and direct attention forward.</li>
+                  <li>Additional techniques: Increasing reverb decay, momentary silences, or strategic volume drops immediately before the drop to maximize its impact by contrast.</li>
+                </ul>
+                <p>These production choices show how an EDM build-up purposefully establishes and then delays the expected climactic drop event, thereby increasing arousal. The toolkit aligns with Huron's ITPRA (Imagination-Tension-Prediction-Reaction-Appraisal) model [11], describing how listeners' imagination of what will happen in the music, leads to increased tension during the build-up. Depending on whether the prediction made for the upcoming event is right or not, there is a fast reaction followed by a slower appraisal. In the specific case of EDM break sections, the anticipation of the drop triggers an initial release of dopamine in the brain's reward centers [11]. The drop itself serves as the powerful resolution that fulfills this chemically primed expectation, resulting in a euphoric dopamine rush. This effect is further amplified by contrastive valence: the negative, tense state of the build-up makes the subsequent positive release of the drop feel more potent [11] and pleasurable [10], [13]. Although some studies have investigated the psychophysiological responses to EDM by comparing movement [10] or skin conductance [13] with averages of extracted music features such as root mean square amplitude, spectral flux and brightness, we know of no temporal models of tension during EDM build-ups.</p>
+                <p>Computational models on expectation [9] and tonal tension [8] have explored probabilistic [9] as well as geometric approaches [8], [18], [19]. From the background of information theory, Pearce and Wiggins formulated the cognitive model of musical expectation IDyOM, performing well in experiments of pitch prediction and segmentation [9]. MorpheuS [7] uses a three-dimensional model to represent tonality and dissonance, distance to key and tonal movement between chords in order to generate long-term tension and musical structure. Navarro-Cáceres et al. modeled the instantaneous tonal tension profiles of chord progressions based on tonal distances, dissonance, voice leading and hierarchical tension [19]. These models all have merit, but the focus on harmony and tonality fail to take the continuous processes and textural changes central to EDM into account [16]. Instead timbre may be more suitable. Farbood and Price found that features such as inharmonicity, roughness, spectral centroid, spectral deviation, and spectral flatness to particularly contributed to perceived tension in short stimuli [20].</p>
+                <p>Farbood proposed a parametric, temporal model for tension based on harmony, pitch height, melodic expectation, dynamics, onset frequency, tempo, meter, rhythmic regularity, and syncopation. The musical parameters were evaluated within a moving perceptual window and summarized in terms of trend salience over time [12]. By fitting this model to continuous tension ratings for complex Western classical stimuli, Farbood demonstrated that perceived tension can be captured with high correlations when appropriate time scales and feature slopes are taken into account [12], establishing the weighted-sum-of-features paradigm that underlies much subsequent work on computational tension modeling. More recently, Barchet et al. introduced TenseMusic, an automatic prediction model that brings Farbood’s temporal framework into an audio-based MIR setting [8]. Taken together, these approaches share several core assumptions. First, they operationalize musical tension as a scalar time series derived from a small set of audio or symbolic features whose temporal evolution (increases or decreases) is assumed to track listeners’ changing sense of tension [12], [8]. Second, the feature sets are largely motivated by broad psychoacoustic and tonal considerations of dynamics, harmonic distance, roughness, tempo, and onset density—rather than by a genre-specific account of how particular musical practices generate tension. Finally, existing models have been developed and validated predominantly on Western classical or tonal art-music corpora, where harmonic motion and dynamic shaping are primary carriers of tension, with comparatively less attention to genres such as EDM where timbral and rhythmic manipulation can dominate while harmony remains static or plays a secondary role [12], [8], [18]. In relation to TenseMusic and Farbood’s model, our approach can thus be viewed as a genre and mechanism specific specialization.</p>
               </div>
             </div>
           </div>
         </div>
+      </div>
     </section>
-    <!-- End Code -->
 
-    <script type="module" src="static/js/waveforms.js"></script>
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-fluid" style="max-width: 1300px;">
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-full">
+              <h2 class="title is-3">Corpus</h2>
+              <div class="content has-text-justified">
+                <table class="table is-striped is-fullwidth" style="width: 100%;">
+                  <thead>
+                    <tr><th>TrackID</th><th>Artist</th><th>Song</th><th>Part</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>01</td><td>Steve Aoki &amp; Cascada</td><td>Everytime we touch</td><td>0:40 - 1:27</td></tr>
+                    <tr><td>02</td><td>ZERB &amp; The Chainsmokers (feat. Ink) (Argy and Omnia Remix)</td><td>Addicted</td><td>1:13 - 2:10</td></tr>
+                    <tr><td>03</td><td>Argy &amp; MEDUZA (feat. PollyAnna)</td><td>Melodia</td><td>1:22 - 2:03</td></tr>
+                    <tr><td>04</td><td>Crankdat</td><td>B.T.W</td><td>1:01 - 1:38</td></tr>
+                    <tr><td>05</td><td>Crankdat</td><td>Back to you</td><td>3:08 - 3:47</td></tr>
+                    <tr><td>06</td><td>OneRepublic &amp; Alesso</td><td>If I lose myself</td><td>2:05 - 2:47</td></tr>
+                    <tr><td>07</td><td>DubVision</td><td>No more</td><td>2:31 - 3:18</td></tr>
+                    <tr><td>08</td><td>Dimitri Vegas &amp; Like Mike</td><td>Ocarina</td><td>2:56 - 3:45</td></tr>
+                    <tr><td>09</td><td>22Bullets</td><td>Remote Control</td><td>2:22 - 2:56</td></tr>
+                    <tr><td>10</td><td>Armin van Buuren &amp; Gryffin</td><td>What took you so long</td><td>2:38 - 3:36</td></tr>
+                    <tr><td>11</td><td>Gareth Emery &amp; Standerwick (feat. HALIENE)</td><td>Saving Light</td><td>2:44 - 3:28</td></tr>
+                    <tr><td>12</td><td>Canonblade</td><td>Debug</td><td>3:36 - 4:33</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Model</h2>
+              <div class="content has-text-justified">
+                <h3 class="title is-4">Track Selection and Pre-Processing</h3>
+                <p>The development and analysis of the model were conducted on a curated corpus of twelve commercially produced EDM tracks (see Table above), selected from genres with prominent build-up sections: progressive house, bass house, techno, trance, and big room house. Each track features parts of the buildup leading to a clear 8 or 16-bar build-up and then into the main drop. An example from TrackID 10 is shown in Figure 1, where panels (A) to (E) illustrate the waveform, the three normalized features, and the composite Tension Index.</p>
+                <p>All excerpts underwent a standardized pre-processing pipeline prior to feature extraction. Each audio file was loaded using the librosa library, converted to a monophonic signal, and resampled to a sampling rate of 48000 Hz. The audio was processed in short, overlapping frames. STFT frame length was set at 4096 samples and hop length at 512 samples. The analysis was performed on short, overlapping frames to create a time-series for each feature.</p>
 
+                <h3 class="title is-4">Pitch Proximity Feature (The Riser)</h3>
+                <p>The violation of pitch proximity, as exemplified by the continuously ascending pitch of a synth riser was tracked using the YIN fundamental frequency F<sub>0</sub> estimation algorithm [14] (panel B in Figure 1). This implementation specifically targets the most stable tonal element by first applying a harmonic-percussive source separation (HPSS) and running the YIN algorithm only on the resulting harmonic component of the signal. The algorithm estimates F<sub>0</sub> for each analysis frame. Unvoiced frames (those with low periodicity) were set to Not-a-Number to be excluded from later calculations. The raw F<sub>0</sub> time-series was first smoothed using a NaN-aware moving average filter with reflect padding to reduce spurious fluctuations.</p>
+
+                <h3 class="title is-4">Timbral Similarity Feature (The Filter Sweep)</h3>
+                <p>The violation of timbral similarity caused by the timbral brightening effect of a high-pass filter sweep was quantified by the spectral centroid [15], [16], calculated as the weighted mean of the frequencies present in the spectrum, where the magnitude of each frequency serves as its weight [16]:</p>
+                <p>$$C = \frac{\sum_{n=0}^{N-1} f(n)x(n)}{\sum_{n=0}^{N-1} x(n)}$$</p>
+                <p>where x(n) is the magnitude of frequency bin n, and f(n) is the center frequency of that bin. The spectral centroid has a strong perceptual correlation with brightness [3], [15]. As a high-pass filter's cutoff frequency rises, low-frequency energy is removed and the centroid shifts upward (panel C in Figure 1). Spectral centroid was calculated per frame using and smoothed with a NaN-aware moving average filter.</p>
+
+                <h3 class="title is-4">Temporal Proximity Feature (The Snare Roll)</h3>
+                <p>An increase in temporal proximity, or decrease in Inter-Onset Intervals (IOI) characterizes rhythmic acceleration, such as a snare roll [13]. The feature (panel D in Figure 1) is calculated through a multi-step process where precise time points of percussive events in the audio signal are identified with and onset detection function. The time difference between each consecutive pair of detected onsets yield a series of IOIs. The feature is computed as the inverse of the IOI: IOI<sup>-1</sup>. To generate a continuous time-series, this IOI<sup>-1</sup> value is assigned to all analysis frames that fall within a symmetric time window (e.g. 2.0 seconds, user-configurable) centered on the start of that IOI. This creates a step-function-like series where the rhythmic density value is updated at each new onset. This step-function series is then smoothed with a NaN-aware moving average filter to blend the discrete changes.</p>
+
+                <h3 class="title is-4">Composite Tension Index</h3>
+                <p>The Composite Tension Index (bottom panel in Figure 1), is a single time-series, Tension(t), representing the predicted overall tension at each moment in time as a combination of the three feature streams. Before combination, each feature stream (pitch, centroid, IOI<sup>-1</sup>) was independently normalized using a robust percentile-based method, scaling the 5th percentile to 0 and the 95th percentile to 1. This prevents outlier values from dominating the feature's contribution. The final index is computed as a NaN-aware weighted average, not a simple sum. Then, for each time frame t, the model calculates the tension as [12]:</p>
+                <p>$$Tension(t) = \frac{\sum_{i=1}^{3} w_i \cdot F_{i, norm}(t)}{\sum_{i=1}^{3} w_i \cdot M_i(t)}$$</p>
+                <p>where F<sub>i, norm</sub>(t) is the normalized value of feature i at time t, w<sub>i</sub> is its normalized weight, and M<sub>i</sub>(t) is a mask that is 1 if the feature is valid (not NaN) at time t and 0 otherwise. For the purposes of having all the features to equally contribute to the final curve, the weights were set to unity (w<sub>1</sub> = w<sub>2</sub> = w<sub>3</sub> = 1). The implications and limitations of this assumption are explored in Section Discussion and Conclusion. The final Tension(t) curve is then typically scaled or normalized for clear visualization.</p>
+
+                <figure class="image is-fullwidth">
+                  <img src="static/images/TrackID10_Analysis.png" alt="TrackID 10 analysis">
+                  <figcaption>From top to bottom (A): raw waveform amplitude for TrackID 10, (B): normalized pitch feature, (C): normalized spectral centroid feature, (D): normalized inverse inter-onset interval IOI<sup>-1</sup>, (E): the composite musical tension index Tension(t).</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Evaluation</h2>
+              <div class="content has-text-justified">
+                <p>The model's normalized Tension Index curves for twelve extended EDM build-up sections (part of breakdown, full buildup, part of the drop) were evaluated against listeners' ratings of tension for the tracks in Table above. Our hypothesis was that average rated tension for a track would correlate with that of the normalized Tension index curve.</p>
+                <p>A sample of N=14 participants (aged 21 to 56 years) took part in the online rating experiment. Recruitment was conducted through public posts on the Auditory and ISMIR mailing lists and social media. No participants reported hearing impairment, six participants reported music production experience.</p>
+
+                <h3 class="title is-4">Procedure</h3>
+                <p>After following a link to the online listening test participants were informed of the definition of tension as perceived need for release and the use in electronic dance music. A gif illustrated the task of rating perceived tension over time by moving a vertical digital slider up and down. Participants were informed about the test procedure before giving their concent by clicking the "start" button. After demographic questions about musical training, familiarity, age and listening conditions, participants underwent a brief training where they could experience moving the vertical digital slider "UP as tension increases and DOWN as it decreases" for two buildups, seeing their tension curve and having the possibility to redo. After training, participants proceeded with the actual test where they continuously rated the tracks listed in table above in random order, receiving visual feedback but without being able to redo the rating. The test took about 15 minutes to complete.</p>
+
+                <h3 class="title is-4">Analysis</h3>
+                <p>Slider positions were logged on every change, resulting in an event-driven record of approximately 495,000 tension values. Each participant-track series was resampled onto a 0.5-s grid using last-value interpolation. The model output was averaged within the same bins and smoothed with a centered 2-s moving average. Each participant's rating series was min-max normalized to [0,1] before computing the mean listener curve for each track.</p>
+                <p>Because continuous self-report responses lag the eliciting audio, we estimated a group-level response lag by shifting listener series relative to the model over lags from 0 to 4 s in 0.5-s steps, selecting the lag that maximized the mean Fisher-z-transformed correlation across all participant-track series. All subsequent model-listener comparisons were evaluated at this lag. Inter-rater reliability was quantified per track using ICC(2,k) as the primary reliability estimate for the averaged rating curve, with Cronbach's alpha reported as a complementary measure of internal consistency. Model-listener agreement was assessed at two levels. For inferential testing, we computed the Pearson correlation between the model Tension Index and each participant's own rating series (138 participant-track correlations), Fisher-z transformed the values, averaged them within participant, and tested the resulting N=14 participant-level means against zero (one-sample t-test with 95% bootstrap confidence intervals from 10,000 participant resamples). For descriptive reporting, we additionally computed per-track Pearson r_model, Spearman rho, and RMSE between the model curve and the mean listener curve. Reference analysis compared the model against a linear ramp baseline, mismatched model curves (permutation test), and a leave-one-listener-out noise ceiling, repeated after linear detrending.</p>
+
+                <figure class="image is-fullwidth">
+                  <img src="static/images/TrackID10_analysis_captions.png" alt="TrackID 10 model comparison">
+                  <img src="static/images/TrackID9_analysis_captions.png" alt="TrackID 9 model comparison">
+                  <figcaption>Comparison of the computational tension model output (blue line) against aggregated listener ratings (red line) for TrackID 10 (top) and 9 (bottom). Shading around listener mean curves indicate 95% confidence interval.</figcaption>
+                </figure>
+
+                <h3 class="title is-4">Results</h3>
+                <p>Despite being a short test three participants ended early (two rated one track and one rated four tracks), resulting in 11-13 raters per track (Table below). One participant reported EDM listening daily, two weekly, seven monthly, and four rarely or never.</p>
+                <p>Inter-rater consistency was high: ICC(2,k) ranged from .85 to .95 and Cronbach's alpha from .90 to .97, indicating that the aggregated rating curves constitute a reliable perceptual ground truth against which the model can be meaningfully evaluated. The cross-correlation analysis yielded a group-level optimal lag of 2.0 s at the 0.5-s bin resolution. Individual tracks exhibited highly distinctive optima (e.g., TrackID 09 improved at a 4-s lag), but since per-track lag selection capitalizes on chance, the group-level lag was adopted throughout. The Tension Index correlated positively with individual ratings (participant-level mean r=.57, 95% bootstrap CI [.51,.62], p&lt;.001). Per-track model-mean correlations were highest for TrackID 10 (r_model=.93) and remained strong for TrackIDs 07 (.80), 04 (.73), 06 (.73), and 09 (.73). Weaker agreement was observed for TrackIDs 02 (.37) and 11 (.37). On TrackID 08, the model underperformed the ramp baseline (.59 vs. .67), but it still captures the post-drop tension release that a linear ramp cannot represent.</p>
+
+                <table class="table is-striped is-fullwidth is-size-7">
+                  <thead>
+                    <tr>
+                      <th>TrackID</th><th>n</th><th>ICC(2,k)</th><th>95% CI</th><th>alpha</th><th>r_model</th><th>rho</th><th>RMSE</th><th>r_ramp</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>01</td><td>11</td><td>.85</td><td>[.76, .90]</td><td>.91</td><td>.53</td><td>.43</td><td>.23</td><td>.85</td></tr>
+                    <tr><td>02</td><td>13</td><td>.95</td><td>[.93, .97]</td><td>.96</td><td>.37</td><td>.25</td><td>.26</td><td>.90</td></tr>
+                    <tr><td>03</td><td>12</td><td>.91</td><td>[.87, .94]</td><td>.95</td><td>.71</td><td>.59</td><td>.19</td><td>.87</td></tr>
+                    <tr><td>04</td><td>11</td><td>.90</td><td>[.83, .94]</td><td>.94</td><td>.73</td><td>.75</td><td>.20</td><td>.91</td></tr>
+                    <tr><td>05</td><td>11</td><td>.93</td><td>[.89, .95]</td><td>.95</td><td>.58</td><td>.64</td><td>.27</td><td>.84</td></tr>
+                    <tr><td>06</td><td>12</td><td>.95</td><td>[.93, .97]</td><td>.97</td><td>.73</td><td>.73</td><td>.30</td><td>.90</td></tr>
+                    <tr><td>07</td><td>11</td><td>.92</td><td>[.89, .95]</td><td>.95</td><td>.80</td><td>.76</td><td>.21</td><td>.85</td></tr>
+                    <tr><td>08</td><td>11</td><td>.94</td><td>[.91, .96]</td><td>.96</td><td>.59</td><td>.55</td><td>.24</td><td>.67</td></tr>
+                    <tr><td>09</td><td>12</td><td>.94</td><td>[.90, .96]</td><td>.95</td><td>.73</td><td>.75</td><td>.29</td><td>.81</td></tr>
+                    <tr><td>10</td><td>11</td><td>.91</td><td>[.86, .94]</td><td>.94</td><td>.93</td><td>.91</td><td>.17</td><td>.87</td></tr>
+                    <tr><td>11</td><td>12</td><td>.90</td><td>[.86, .93]</td><td>.93</td><td>.37</td><td>.42</td><td>.31</td><td>.81</td></tr>
+                    <tr><td>12</td><td>11</td><td>.92</td><td>[.88, .94]</td><td>.95</td><td>.69</td><td>.75</td><td>.19</td><td>.87</td></tr>
+                  </tbody>
+                </table>
+                <p>As Figure 2 illustrates for TrackID 10, the model Tension Index follows the overall trajectory of the mean listener rating but with more pronounced local fluctuations. During the central build-up segment, the model anticipates the listener rise, but after the drop, the two curves converge. By comparison, the tension index for TrackID 09 display larger peaks and deviate substantially from the aggregated ratings.</p>
+                <div style="max-width: 920px; margin: 0 auto; text-align: center;">
+                  <figure class="image is-fullwidth">
+                    <img src="static/images/scatter_buildup10.png" alt="Scatter buildup 10" style="display: block; margin: 0 auto;">
+                    <figcaption style="text-align: left;">TrackID 10: model Tension Index versus mean listener rating across all time bins in the excerpt. Left panel: normalized values, showing strong agreement between model and listeners (r=.94). Right panel: linearly detrended values, isolating local deviations from the global rise (r=.84). Dots denote individual 0.5-s bins; lines indicate linear fits.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Discussion and Conclusion</h2>
+              <div class="content has-text-justified">
+                <p>The Gestalt-based Composite Tension Index correlated reliably with individual continuous ratings, and inter-rater reliability was high across all twelve excerpts. These results support the premise that pitch ascent, timbral brightening, and rhythmic densification jointly index perceived tension in EDM break sections. At the same time, baseline and detrending analyses qualify how much of this agreement reflects genre-generic structure rather than track-specific dynamics: a linear ramp exceeded the model on average, yet after removing the best-fitting linear trend the model retained significant residual predictive power, while the detrended leave-one-listener-out ceiling remained considerably higher. The track-shuffled permutation test was not significant, indicating that mismatched model curves can still explain a substantial fraction of the ratings. Together, these findings suggest that equal-weight combination of the three features captures both the shared rising arc of EDM build-ups and a smaller but reliable stratum of excerpt-specific tension fluctuations.</p>
+                <p>Per-track agreement clarifies where the model succeeds and where it diverges from listeners. The strongest case was TrackID 10, where the canonical co-occurrence of a pitch riser, filter sweep, and accelerating percussion aligns closely with the mean rating trajectory and remains high even after detrending. Similar but somewhat lower agreement was observed for TrackIDs 07, 04, 06, and 09, consistent with excerpts in which the three Gestalt violations intensify in parallel toward the drop [13].</p>
+                <p>The weakest model-listener correspondence occurred for TrackIDs 02 and 11, yet inter-rater reliability remained high, indicating that the poor fit is unlikely to reflect noisy ratings. In both cases the linear ramp correlated more strongly with listeners, suggesting that much of the perceived tension in these excerpts is carried by a steady global rise rather than by the local feature dynamics the model emphasizes. TrackID 02 (a vocal-forward progressive track) and TrackID 11 (a progressive trance track with prominent melodic and harmonic development) may therefore draw on tension cues outside the current feature set, such as lyrical expectancy, harmonic progression, or arrangement-level contrast, that are not fully captured by YIN pitch tracking, spectral centroid, and inverse IOI alone [12], [8], [20]. TrackID 11 also yielded the highest RMSE, consistent with larger moment-to-moment discrepancies between model and mean ratings despite monotonic agreement in Spearman rho.</p>
+                <p>Several tracks illustrate mixed success. TrackID 09 achieved moderate aggregate agreement but, as Figure 2 shows, the model curve exhibits sharper local peaks than the mean listener rating during the central build-up segment. This pattern is compatible with listeners integrating cues over a longer response window: the per-track lag optimum for TrackID 09 was 4.0 s, whereas all reported comparisons use the group-level 2.0-s lag. TrackID 08 underperformed the ramp baseline yet retained strong detrended agreement, reflecting the model's sensitivity to the post-drop tension release that a monotonic ramp cannot represent. TrackID 01 showed the lowest inter-rater reliability together with only moderate model fit, suggesting that both rating dispersion and feature mismatch may contribute. TrackID 12 reached acceptable raw correlation but near-zero detrended agreement, implying that the composite curve tracks the excerpt's overall rise while missing reliable within-excerpt fluctuations; this is consistent with production styles in which rhythmic acceleration is weak or absent and timbral change dominates [16]. Decomposing the composite into its constituents supports these track-level patterns in general terms. The YIN-based pitch feature tracks canonical risers in most excerpts, inverse IOI captures snare-roll acceleration where present, and spectral centroid reflects filter sweeps but with high cross-track variability, as producers implement brightening through noise sweeps, synth modulation, and layered percussion that differ in spectral footprint [15], [20], [21]. Equal weighting is a simplifying assumption: listeners may prioritize dynamics, pitch, or timbre differently depending on arrangement context [12], [8]. Further limitations include the rhythmic descriptor's focus on onset acceleration rather than syncopation or groove disruption, and the treatment of features as independent despite possible masking (e.g., a broadband noise sweep obscuring pitch detail).</p>
+                <p>In conclusion, the proposed Gestalt-based model demonstrated that simple audio-derived features based on pitch proximity, timbral similarity, and temporal proximity capture a meaningful component of perceived tension in EDM break sections. Although the model significantly predicted listeners' continuous ratings, the remaining unexplained variance highlights opportunities for incorporating additional musical cues in future work. Future work should estimate perceptually informed feature weights from larger annotated corpora, enrich the rhythmic and timbral representations, and evaluate whether learned combinations retain interpretability within the Gestalt framework. Complementary physiological or movement measures [10], [13], [10] may also help disambiguate cases where listeners agree reliably but the current acoustic features underexplain perceived tension. Extending evaluation across EDM subgenres and performance contexts will further clarify which production techniques the model generalizes to and where genre-specific extensions are required. Code and analysis scripts are available at <a href="https://github.com/stefbil/tensionmodel">github</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">Author contributions</h2>
+              <div class="content has-text-justified">
+                <p>The initial concept, implementation model, listening test and most of the analysis was done by author Biliousis supervised by Dahl. Both authors wrote and approved of the final manuscript.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered has-text-centered">
+            <div class="column is-four-fifths">
+              <h2 class="title is-3">References</h2>
+              <div class="content has-text-justified is-size-7">
+                <ol>
+                  <li>A. S. Turrell, A. R. Halpern, K. Bannister, D. Chai-Wi-Ting, and A.-H. Javadi, "Building the Anticipation: How Variation in Tension Mediates Emotions in Music," Music Perception, vol. 42, no. 3, pp. 256--268, 2025.</li>
+                  <li>Will Darling, "Creating Tension &amp; Excitement in Electronic Dance Music," EDM Tips. Available: https://edmtips.com/tension-excitement/.</li>
+                  <li>E. Schubert and J. Wolfe, "Does Timbral Brightness Scale with Frequency and Spectral Centroid?," Acta Acustica United with Acustica, vol. 92, no. 5, pp. 820--825, 2006.</li>
+                  <li>M. Reybrouck, "Gestalt concepts and music: Limitations and possibilities," in Music, Gestalt, and Computing, Springer, 1997, pp. 57--69.</li>
+                  <li>S. Sanyal and others, "Gestalt Phenomenon in Music? A Neurocognitive Physics Study with EEG," arXiv preprint arXiv:1703.06491, 2017.</li>
+                  <li>J. P. Trujillo and J. Holler, "Interactionally Embedded Gestalt Principles of Multimodal Human Communication," Perspectives on Psychological Science, vol. 18, no. 5, 2023.</li>
+                  <li>K. Ruksha, "Music Information Retrieval: Feature Engineering," Medium, 2024. Available: https://medium.com/@kate.ruksha/music-information-retrieval-feature-engineering-05748d26df48.</li>
+                  <li>D. V. Barchet, J. M. Rimmele, and C. Pelofi, "TenseMusic: An automatic prediction model for musical tension," PLOS ONE, vol. 19, no. 1, 2024.</li>
+                  <li>S. Matla, "The Advanced Guide to Tension and Energy in Electronic Music," EDMProd, 2023. Available: https://www.edmprod.com/tension/.</li>
+                  <li>V. N. Salimpoor, M. Benovoy, K. Larcher, A. Dagher, and R. J. Zatorre, "Anatomically distinct dopamine release during anticipation and experience of peak emotion to music," Nature Neuroscience, vol. 14, no. 2, pp. 257--262, 2011.</li>
+                  <li>D. Huron, Sweet Anticipation: Music and the Psychology of Expectation. MIT Press, 2006.</li>
+                  <li>M. M. Farbood, "A Parametric, Temporal Model of Musical Tension," Music Perception, vol. 29, no. 4, pp. 387--428, 2012.</li>
+                  <li>R. T. Solberg, "Waiting for the bass to drop: Correlations between intense emotional experiences and production techniques in build-up and drop sections of electronic dance music," Dancecult: Journal of Electronic Dance Music Culture, vol. 6, no. 1, pp. 61--82, 2014.</li>
+                  <li>A. de Cheveigné and H. Kawahara, "YIN, a fundamental frequency estimator for speech and music," The Journal of the Acoustical Society of America, vol. 111, no. 4, pp. 1917--1930, 2002.</li>
+                  <li>J. M. Grey and J. W. Gordon, "Perceptual effects of spectral modifications on musical timbres," The Journal of the Acoustical Society of America, vol. 63, no. 5, pp. 1493--1500, 1978.</li>
+                  <li>G. Peeters, B. L. Giordano, P. Susini, N. Misdariis, and S. McAdams, "The Timbre Toolbox: Extracting audio descriptors from musical signals," The Journal of the Acoustical Society of America, vol. 130, no. 5, pp. 2902--2916, 2011.</li>
+                  <li>L. B. Meyer, Explaining Music: Essays and Explorations. University of California Press, 1973.</li>
+                  <li>E. Narmour, The Analysis and Cognition of Basic Melodic Structures: The Implication-Realization Model. University of Chicago Press, 1990.</li>
+                  <li>A. S. Bregman, Auditory Scene Analysis: The Perceptual Organization of Sound. MIT Press, 1990.</li>
+                  <li>S. McAdams, "Timbre as a Structuring Force in Music," in Timbre: Acoustics, Perception, and Cognition, Springer, 2019, pp. 211--243.</li>
+                  <li>M. T. Pearce and G. A. Wiggins, "Auditory Expectation: The Information Dynamics of Music Perception and Cognition," Topics in Cognitive Science, vol. 4, no. 4, pp. 625--652, 2012.</li>
+                  <li>D. Herremans and E. Chew, "MorpheuS: Generating Structured Music with Constrained Patterns and Tension," IEEE Transactions on Affective Computing, vol. 10, no. 4, pp. 510--523, 2019.</li>
+                  <li>M. Navarro-Cáceres, M. Caetano, G. Bernardes, M. Sánchez-Barba, and J. Merchán Sánchez-Jara, "A Computational Model of Tonal Tension Profile of Chord Progressions in the Tonal Interval Space," Entropy, vol. 22, no. 11, p. 1291, 2020.</li>
+                  <li>M. Costa and M. Nese, "Perceived tension, movement, and pleasantness in harmonic musical intervals and noises," Music Perception, vol. 37, no. 4, pp. 298--322, 2020.</li>
+                  <li>I. Lahdelma, T. Eerola, N. Ahmad, J. Armitage, M. Clayton, B. Bhattacharyya, and N. Munsamy, "The perception of tension in harmonic intervals across Indian and Western listeners: the roles of psychoacoustics and musical expertise," Journal of New Music Research, vol. 54, no. 1, pp. 3--14, 2025.</li>
+                  <li>M. M. Farbood and K. C. Price, "The contribution of timbre attributes to musical tension," The Journal of the Acoustical Society of America, vol. 141, no. 1, pp. 419--427, 2017.</li>
+                  <li>R. T. Solberg and A. R. Jensenius, "Group behaviour and interpersonal synchronization to electronic dance music," Musicae Scientiae, vol. 23, no. 1, pp. 111--134, 2019.</li>
+                  <li>R. T. Solberg and N. Dibben, "Peak Experiences with Electronic Dance Music: Subjective Experiences, Physiological Responses, and Musical Characteristics of the Break Routine," Music Perception, vol. 36, no. 4, pp. 371--389, 2019.</li>
+                  <li>B. Burger and P. Toiviainen, "Embodiment in Electronic Dance Music: Effects of musical content and structure on body movement," Musicae Scientiae, vol. 24, no. 2, pp. 186--205, 2020.</li>
+                  <li>R. T. Solberg and N. Dibben, "Pleasurable and Intersubjectively Embodied Experiences of Electronic Dance Music," Empirical Musicology Review, vol. 11, no. 3/4, pp. 301--318, 2016.</li>
+                  <li>J. W. Smith, "The functions of continuous processes in contemporary electronic dance music," Music Theory Online, vol. 27, no. 2, 2021.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 
 </html>
